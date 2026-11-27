@@ -1,0 +1,25 @@
+{{- /*
+  Docsy body-end hook: scripts needed only by pages that use a given shortcode.
+*/ -}}
+{{- if .HasShortcode "peak-offers" -}}
+  {{- $strings := dict -}}
+  {{- range slice
+      "all_seasons" "status_active" "status_upcoming" "status_ended"
+      "loading" "error" "retry" "unavailable" "source" "retrieved"
+      "count_one" "count_other" "count_filtered" "empty" "empty_filter"
+      "col_offer" "col_description" "col_season"
+      "link_docs" "link_events" "copy" "copied" -}}
+    {{- $strings = merge $strings (dict . (T (printf "peak_offers_%s" .))) -}}
+  {{- end -}}
+  {{- $config := dict "lang" site.Language.Lang "strings" $strings }}
+<script type="application/json" id="peak-offers-config">{{ $config | jsonify | safeJS }}</script>
+  {{- with resources.Get "js/peak-offers.js" -}}
+    {{- if hugo.IsProduction -}}
+      {{- with . | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+      {{- end -}}
+    {{- else }}
+<script src="{{ .RelPermalink }}"></script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

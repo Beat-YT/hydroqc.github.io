@@ -1,0 +1,33 @@
+{{- /*
+  Live list of Hydro-Québec peak event offers, fetched in the browser from the
+  open data API by assets/js/peak-offers.js.
+
+    {{< peak-offers >}}                            season and filter controls
+    {{< peak-offers clientele="residentielle" >}}  offers for one customer type
+    {{< peak-offers clientele="affaires" >}}
+
+  `clientele` matches the `type_clientele` field of the dataset. The script and
+  its strings (i18n/*.yaml, `peak_offers_` prefix) are loaded by
+  layouts/_partials/hooks/body-end.html.
+*/ -}}
+{{- with .Get "clientele" }}
+<div class="peak-offers td-max-width-on-larger-screens" data-peak-offers="{{ . }}"></div>
+{{- else }}
+<div class="peak-offers-toolbar td-max-width-on-larger-screens d-print-none">
+  <div class="row g-3 align-items-end">
+    <div class="col-sm-5 col-xl-4">
+      <label class="form-label" for="peak-offers-season">{{ T "peak_offers_season" }}</label>
+      <select class="form-select" id="peak-offers-season" disabled></select>
+    </div>
+    <div class="col-sm-7 col-xl-8">
+      <label class="form-label" for="peak-offers-filter">{{ T "peak_offers_filter" }}</label>
+      <input class="form-control" type="search" id="peak-offers-filter" autocomplete="off"
+        placeholder="{{ T "peak_offers_filter_placeholder" }}" disabled>
+    </div>
+  </div>
+  <div class="peak-offers-toolbar__status" id="peak-offers-status" aria-live="polite"></div>
+  <noscript>
+    <div class="alert alert-warning" role="alert">{{ T "peak_offers_noscript" }}</div>
+  </noscript>
+</div>
+{{- end }}

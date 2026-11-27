@@ -16,3 +16,101 @@
     margin-bottom: -4rem;
   }
 }
+
+// Live peak event offers (layouts/_shortcodes/peak-offers.html). The table
+// itself inherits Docsy's content table style.
+.peak-offers-toolbar {
+  margin-bottom: 2rem;
+
+  .form-label {
+    font-weight: $font-weight-medium;
+  }
+
+  &__status {
+    margin-top: 0.75rem;
+    font-size: $font-size-sm;
+    color: var(--bs-secondary-color);
+  }
+}
+
+.peak-offers {
+  margin-bottom: 1rem;
+
+  &__summary,
+  &__message {
+    color: var(--bs-secondary-color);
+  }
+
+  &__summary {
+    margin-bottom: 0.5rem;
+    font-size: $font-size-sm;
+  }
+
+  &__code {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+  }
+
+  &__copy {
+    padding: 0 0.25rem;
+    color: var(--bs-secondary-color);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--bs-link-hover-color);
+    }
+  }
+
+  &__details {
+    min-width: 16rem;
+  }
+
+  &__description {
+    white-space: pre-line;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1.25rem;
+    margin-top: 0.375rem;
+    font-size: $font-size-sm;
+
+    i {
+      margin-right: 0.375rem;
+    }
+  }
+
+  &__season {
+    white-space: nowrap;
+  }
+
+  // Stack each offer on narrow screens instead of scrolling sideways.
+  @include media-breakpoint-down(md) {
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    > table > tbody > tr > td:not(:last-child) {
+      padding-bottom: 0;
+      border-bottom-width: 0;
+    }
+
+    &__code {
+      flex-wrap: wrap;
+      white-space: normal;
+    }
+
+    &__details {
+      min-width: 0;
+    }
+  }
+}

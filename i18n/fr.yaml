@@ -1,0 +1,27 @@
+# Offres d'événements de pointe (layouts/_shortcodes/peak-offers.html)
+peak_offers_season: Saison
+peak_offers_all_seasons: Toutes les saisons
+peak_offers_status_active: en cours
+peak_offers_status_upcoming: à venir
+peak_offers_status_ended: terminée
+peak_offers_filter: Filtrer
+peak_offers_filter_placeholder: Code de l'offre ou description
+peak_offers_noscript: JavaScript est requis pour charger la liste des offres.
+peak_offers_loading: Chargement des offres d'Hydro-Québec…
+peak_offers_error: Impossible de charger les offres d'Hydro-Québec.
+peak_offers_retry: Réessayer
+peak_offers_unavailable: Offres non disponibles.
+peak_offers_source: Données ouvertes d'Hydro-Québec
+peak_offers_retrieved: récupérées à {time}
+peak_offers_count_one: '{count} offre'
+peak_offers_count_other: '{count} offres'
+peak_offers_count_filtered: '{shown} sur {total}'
+peak_offers_empty: Aucune offre pour cette saison.
+peak_offers_empty_filter: Aucune offre ne correspond au filtre.
+peak_offers_col_offer: Offre
+peak_offers_col_description: Description
+peak_offers_col_season: Saison
+peak_offers_link_docs: "Détails de l'offre sur {host}"
+peak_offers_link_events: 'Liste des événements sur {host}'
+peak_offers_copy: Copier le code de l'offre
+peak_offers_copied: Copié
